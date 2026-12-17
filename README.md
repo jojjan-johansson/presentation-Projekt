@@ -14,6 +14,8 @@ Den är avsedd för politiker och enhetschefer inom kommunen.
 - Diagram över supportkapacitet (`support.html`).
 - Sidan APN (`apn.html`) förklarar privat APN från Telia med en egen, förenklad flödesbild (HTML/CSS/SVG). Animationen stannar efter cirka fem sekunder och stängs av vid minskad rörelse.
 - Sidan Freja OrganisationsID (`freja.html`) förklarar tjänstelegitimation för medarbetare, även på delade arbetstelefoner, med egna schematiska bilder.
+- Sidan Treserva-appen (`treserva.html`) beskriver även de utökade mobilfunktionerna: sökning, sekretess och samtycke, Att göra och skanning. Skisserna är schematiska.
+- Sidan Tal till text (`tal-till-text.html`) beskriver pilot med tal-till-text i Treserva mobil-app tillsammans med CGI. Ljudvågsanimationen stannar efter cirka fem sekunder och stängs av vid minskad rörelse.
 - Sidan Framtid (`framtid.html`) presenterar egenutvecklade lösningar (Workflow, Nivilk, JJStatistik och presentationen), värdet av intern kompetens, säkerhet, AI och principen Human in the Loop. Skisserna är schematiska och innehåller ingen verklig data.
 - Knapp för att scrolla till toppen. Den finns på sidor som laddar `script.js`.
 

@@ -13,6 +13,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     <li><a href="webben.html">Treserva i webben</a></li>
                     <li><a href="apn.html">APN</a></li>
                     <li><a href="freja.html">Freja OrganisationsID</a></li>
+                    <li><a href="tal-till-text.html">Tal till text</a></li>
                     <li><a href="framtid.html">Framtiden</a></li>
                     <li><a href="riskb.html">Riskbedömning</a></li>
                     <li><a href="support.html">Supportärenden</a></li>
