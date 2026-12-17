@@ -1,31 +1,14 @@
-
 document.addEventListener("DOMContentLoaded", () => {
-    // Ladda in navigation
-    fetch("nav.html")
-        .then(res => res.text())
-        .then(data => document.getElementById("nav").innerHTML = data)
-        .then(() => {
-            const path = location.pathname.split("/").pop();
-            document.querySelectorAll("nav a").forEach(link => {
-                if (link.getAttribute("href") === path) {
-                    link.classList.add("active");
-                }
-            });
-        });
-
-    // Ladda in footer
-    fetch("footer.html")
-        .then(res => res.text())
-        .then(data => document.getElementById("footer").innerHTML = data);
-
-    // Scroll to top button
+    // Knapp för att scrolla till toppen
     const topBtn = document.createElement("button");
+    topBtn.type = "button";
     topBtn.id = "topBtn";
     topBtn.textContent = "⬆ Till toppen";
     document.body.appendChild(topBtn);
 
     topBtn.addEventListener("click", () => {
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
     });
 
     window.addEventListener("scroll", () => {

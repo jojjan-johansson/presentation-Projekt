@@ -1,0 +1,25 @@
+# Hemligheter och lokal konfiguration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.claude/settings.local.json
+
+# Loggar och tillfälliga filer
+*.log
+*.tmp
+*.bak
+*~
+*.swp
+~$*
+
+# Beroenden och byggresultat
+node_modules/
+__pycache__/
+
+# Operativsystem
+.DS_Store
+Thumbs.db
+desktop.ini
+*:Zone.Identifier

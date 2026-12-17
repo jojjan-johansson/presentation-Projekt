@@ -2,12 +2,16 @@
 <html lang="sv">
 <head>
     <meta charset="UTF-8">
+    <link rel="icon" href="data:,">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Supportärenden</title>
     <link rel="stylesheet" href="style.css">
     <script defer src="script.js"></script>
     <script defer src="navbar.js?v=2"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"
+            integrity="sha384-FcQlsUOd0TJjROrBxhJdUhXTUgNJQxTMcxZe6nHbaEfFL1zjQ+bq/uRoBQxb0KMo"
+            crossorigin="anonymous"></script>
+    <script defer src="support.js"></script>
 
     <style>
         /* ── Pulse-indikator ── */
@@ -17,7 +21,7 @@
             background: var(--primary);
             border-radius: 50%;
             margin-right: 6px;
-            animation: pulse-anim 2s infinite;
+            animation: pulse-anim 2s 2;
             vertical-align: middle;
         }
         @keyframes pulse-anim {
@@ -28,6 +32,7 @@
         /* ── Sektionsrubrik med linje ── */
         .sup-label {
             font-size: 0.72rem;
+            font-weight: 400;
             letter-spacing: 0.14em;
             text-transform: uppercase;
             color: var(--primary);
@@ -68,7 +73,7 @@
         }
         .total-banner-num span {
             font-size: 0.9rem;
-            color: #555;
+            color: #999;
             font-weight: normal;
         }
 
@@ -111,7 +116,7 @@
             border-radius: 50%;
             background: linear-gradient(135deg, var(--primary), #007d70);
             display: flex; align-items: center; justify-content: center;
-            font-size: 1.1rem; font-weight: 700; color: #000;
+            font-size: 1.2rem; font-weight: 700; color: #000;
             margin-bottom: 0.9rem;
         }
         .team-card.deltid .card-avatar {
@@ -124,7 +129,7 @@
         }
         .card-role {
             font-size: 0.78rem;
-            color: #666;
+            color: #999;
             margin-bottom: 1rem;
         }
         .card-num {
@@ -136,7 +141,7 @@
         .team-card.deltid .card-num { color: #7c7cff; }
         .card-unit {
             font-size: 0.74rem;
-            color: #666;
+            color: #999;
             margin-top: 0.1rem;
             margin-bottom: 0.9rem;
         }
@@ -145,7 +150,7 @@
             display: flex;
             justify-content: space-between;
             font-size: 0.68rem;
-            color: #555;
+            color: #999;
             margin-bottom: 4px;
         }
         .cap-bar {
@@ -198,7 +203,7 @@
             font-size: 0.68rem;
             letter-spacing: 0.1em;
             text-transform: uppercase;
-            color: #666;
+            color: #999;
             margin-bottom: 0.5rem;
         }
         .stat-number {
@@ -209,18 +214,18 @@
         }
         .stat-sub {
             font-size: 0.68rem;
-            color: #555;
+            color: #999;
             margin-top: 0.2rem;
         }
 
         /* ── Diagram-grid ── */
         .charts-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
             gap: 1.5rem;
         }
         @media (max-width: 680px) {
-            .charts-grid { grid-template-columns: 1fr; }
+            .charts-grid { grid-template-columns: minmax(0, 1fr); }
         }
         .chart-box {
             background: var(--card);
@@ -232,7 +237,7 @@
             font-size: 0.78rem;
             letter-spacing: 0.08em;
             text-transform: uppercase;
-            color: #777;
+            color: #999;
             margin: 0 0 1.2rem;
             font-weight: 500;
         }
@@ -251,14 +256,14 @@
 <main class="vt-wrapper">
 
     <header class="vt-pagehead">
-        <h1><span class="pulse-dot"></span>Supportärenden</h1>
+        <h1><span class="pulse-dot" aria-hidden="true"></span>Supportärenden</h1>
         <p class="vt-lead">
             Kapacitet och volymöversikt för supportteamet – dag, vecka, månad, halvår och år.
         </p>
     </header>
 
     <!-- TOTAL -->
-    <div class="sup-label">Daglig total kapacitet</div>
+    <h2 class="sup-label">Daglig total kapacitet</h2>
     <div class="total-banner">
         <div class="total-banner-text">
             <strong>Teamets samlade kapacitet</strong><br>
@@ -268,11 +273,11 @@
     </div>
 
     <!-- TEAMET -->
-    <div class="sup-label">Teamet</div>
+    <h2 class="sup-label">Teamet</h2>
     <div class="team-grid">
 
         <div class="team-card" id="tc0">
-            <div class="card-avatar">1</div>
+            <div class="card-avatar" aria-hidden="true">1</div>
             <div class="card-name">Admin 1</div>
             <div class="card-role">Support · heltid</div>
             <div class="card-num">10</div>
@@ -284,7 +289,7 @@
         </div>
 
         <div class="team-card" id="tc1">
-            <div class="card-avatar">2</div>
+            <div class="card-avatar" aria-hidden="true">2</div>
             <div class="card-name">Admin 2</div>
             <div class="card-role">Support · heltid</div>
             <div class="card-num">10</div>
@@ -296,7 +301,7 @@
         </div>
 
         <div class="team-card deltid" id="tc2">
-            <div class="card-avatar">3</div>
+            <div class="card-avatar" aria-hidden="true">3</div>
             <div class="card-name">Admin 3</div>
             <div class="card-role">Support · deltid</div>
             <div class="card-num">3,75</div>
@@ -308,7 +313,7 @@
         </div>
 
         <div class="team-card deltid" id="tc3">
-            <div class="card-avatar">4</div>
+            <div class="card-avatar" aria-hidden="true">4</div>
             <div class="card-name">Admin 4</div>
             <div class="card-role">Support · deltid</div>
             <div class="card-num">3,75</div>
@@ -322,7 +327,7 @@
     </div>
 
     <!-- SAMMANSTÄLLNING -->
-    <div class="sup-label">Sammanställning</div>
+    <h2 class="sup-label">Sammanställning</h2>
     <div class="stats-strip">
         <div class="stat-box">
             <div class="stat-period">Per dag</div>
@@ -352,20 +357,24 @@
     </div>
 
     <!-- DIAGRAM -->
-    <div class="sup-label">Diagram</div>
+    <h2 class="sup-label">Diagram</h2>
     <div class="charts-grid">
 
         <div class="chart-box">
             <h3>Ärendevolym per period</h3>
             <div class="chart-wrap">
-                <canvas id="barChart"></canvas>
+                <canvas id="barChart" role="img"
+                    aria-label="Stapeldiagram, ärenden per period: dag 27,5, vecka 137,5, månad 605, halvår 3 025, år 6 050.">
+                    Ärendevolymen visas även under Sammanställning.</canvas>
             </div>
         </div>
 
         <div class="chart-box">
             <h3>Fördelning i teamet</h3>
             <div class="chart-wrap">
-                <canvas id="donutChart"></canvas>
+                <canvas id="donutChart" role="img"
+                    aria-label="Ringdiagram, ärenden per dag: Admin 1 10, Admin 2 10, Admin 3 3,75, Admin 4 3,75.">
+                    Fördelningen visas även under Teamet.</canvas>
             </div>
         </div>
 
@@ -375,135 +384,9 @@
 
 <footer>
     <p>© 2025 Johanna Johansson – Ljusdals kommun</p>
+    <p><a href="tillganglighet.html">Tillgänglighetsredogörelse</a></p>
 </footer>
 
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-
-    /* Animera kapacitetsstaplar efter 400ms */
-    setTimeout(function () {
-        document.querySelectorAll('.cap-fill').forEach(function (el) {
-            el.style.width = el.dataset.w + '%';
-        });
-    }, 400);
-
-    /* Chart.js gemensamma inställningar */
-    Chart.defaults.color = '#666';
-    Chart.defaults.font.family = "'Segoe UI', sans-serif";
-
-    /* ── Stapeldiagram: volym per period ── */
-    var barCtx = document.getElementById('barChart').getContext('2d');
-    new Chart(barCtx, {
-        type: 'bar',
-        data: {
-            labels: ['Dag', 'Vecka', 'Månad', 'Halvår', 'År'],
-            datasets: [{
-                label: 'Ärenden',
-                data: [27.5, 137.5, 605, 3025, 6050],
-                backgroundColor: [
-                    'rgba(0,209,178,0.80)',
-                    'rgba(0,209,178,0.68)',
-                    'rgba(0,209,178,0.56)',
-                    'rgba(0,209,178,0.44)',
-                    'rgba(0,209,178,0.32)'
-                ],
-                borderColor: 'rgba(0,209,178,1)',
-                borderWidth: 1.5,
-                borderRadius: 6,
-                borderSkipped: false
-            }]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-                legend: { display: false },
-                tooltip: {
-                    backgroundColor: '#1e1e1e',
-                    borderColor: 'rgba(0,209,178,0.4)',
-                    borderWidth: 1,
-                    titleColor: '#00d1b2',
-                    bodyColor: '#f1f1f1',
-                    callbacks: {
-                        label: function (ctx) {
-                            return ' ' + ctx.parsed.y.toLocaleString('sv-SE') + ' ärenden';
-                        }
-                    }
-                }
-            },
-            scales: {
-                x: {
-                    grid: { color: 'rgba(255,255,255,0.04)' },
-                    ticks: { color: '#777' }
-                },
-                y: {
-                    grid: { color: 'rgba(255,255,255,0.04)' },
-                    ticks: {
-                        color: '#777',
-                        callback: function (v) {
-                            return v >= 1000 ? (v / 1000).toLocaleString('sv-SE') + 'k' : v;
-                        }
-                    }
-                }
-            },
-            animation: { duration: 900, easing: 'easeOutQuart' }
-        }
-    });
-
-    /* ── Munkdiagram: fördelning i teamet ── */
-    var donutCtx = document.getElementById('donutChart').getContext('2d');
-    new Chart(donutCtx, {
-        type: 'doughnut',
-        data: {
-            labels: ['Admin 1 (10)', 'Admin 2 (10)', 'Admin 3 (3,75)', 'Admin 4 (3,75)'],
-            datasets: [{
-                data: [10, 10, 3.75, 3.75],
-                backgroundColor: [
-                    'rgba(0,209,178,0.85)',
-                    'rgba(0,209,178,0.50)',
-                    'rgba(124,124,255,0.80)',
-                    'rgba(124,124,255,0.50)'
-                ],
-                borderColor: '#1e1e1e',
-                borderWidth: 3,
-                hoverOffset: 8
-            }]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            cutout: '65%',
-            plugins: {
-                legend: {
-                    position: 'bottom',
-                    labels: {
-                        color: '#aaa',
-                        padding: 12,
-                        usePointStyle: true,
-                        pointStyleWidth: 10,
-                        font: { size: 11 }
-                    }
-                },
-                tooltip: {
-                    backgroundColor: '#1e1e1e',
-                    borderColor: 'rgba(0,209,178,0.4)',
-                    borderWidth: 1,
-                    titleColor: '#00d1b2',
-                    bodyColor: '#f1f1f1',
-                    callbacks: {
-                        label: function (ctx) {
-                            var pct = ((ctx.parsed / 27.5) * 100).toFixed(1);
-                            return ' ' + ctx.parsed + ' ärenden/dag  (' + pct + ' %)';
-                        }
-                    }
-                }
-            },
-            animation: { duration: 900, easing: 'easeOutQuart' }
-        }
-    });
-
-});
-</script>
 
 </body>
 </html>

@@ -19,7 +19,8 @@ body {
     line-height: 1.6;
 }
 
-header {
+header,
+.site-header-inner {
     background-color: var(--card);
     padding: 2rem 1rem;
     text-align: center;
@@ -369,3 +370,632 @@ li {
   color: var(--text);
 }
 
+/* ===============================
+   RESPONSIVITET OCH TILLGÄNGLIGHET
+================================ */
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+h1, h2, h3 {
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.dash-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.dash-list li {
+  margin: 0;
+}
+
+.dash-list li::before {
+  content: "– ";
+  content: "– " / "";
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip-link:focus {
+  left: 8px;
+  top: 8px;
+  z-index: 1001;
+  padding: 0.5rem 1rem;
+  background: var(--primary);
+  color: #000;
+}
+
+main:focus {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+footer a,
+.statement a {
+  color: inherit;
+}
+
+.statement {
+  overflow-wrap: anywhere;
+}
+
+.screen-figure {
+  max-width: 600px;
+  margin: 1.5rem 0;
+}
+
+.screen-note {
+  font-size: 0.85rem;
+}
+
+/* APN-sidan */
+.apn-flow {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  display: flex;
+  align-items: stretch;
+  gap: 0.5rem;
+}
+
+.apn-step {
+  flex: 1 1 0;
+  background: #171717;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  padding: 1.25rem 1rem;
+  text-align: center;
+}
+
+.apn-step h3 {
+  font-size: 1rem;
+  margin: 0.75rem 0 0.4rem;
+  color: #ffffff;
+}
+
+.apn-step p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: rgba(241,241,241,0.88);
+}
+
+.apn-icon {
+  width: 56px;
+  height: 56px;
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.apn-icon--sm {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 0.5rem;
+}
+
+.apn-link {
+  flex: 0 0 48px;
+  position: relative;
+  align-self: center;
+  height: 2px;
+  background: var(--primary);
+  opacity: 0.8;
+}
+
+.apn-dot {
+  position: absolute;
+  top: -4px;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ffffff;
+  opacity: 0;
+  /* Rör sig några gånger och stannar sedan (ca 5 sekunder) */
+  animation: apn-move 1.6s ease-in-out 3;
+}
+
+.apn-link:nth-child(4) .apn-dot { animation-delay: 0.4s; }
+.apn-link:nth-child(6) .apn-dot { animation-delay: 0.8s; }
+
+@keyframes apn-move {
+  0%   { left: 0; opacity: 0; }
+  15%  { opacity: 1; }
+  85%  { opacity: 1; }
+  100% { left: calc(100% - 10px); opacity: 0; }
+}
+
+.apn-quote {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--primary);
+  margin-top: 0;
+}
+
+.apn-closing {
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .apn-flow {
+    flex-direction: column;
+  }
+
+  .apn-link {
+    flex: 0 0 36px;
+    width: 2px;
+    height: auto;
+    align-self: center;
+  }
+
+  .apn-dot {
+    top: 0;
+    left: -4px;
+    animation-name: apn-move-down;
+  }
+
+  @keyframes apn-move-down {
+    0%   { top: 0; opacity: 0; }
+    15%  { opacity: 1; }
+    85%  { opacity: 1; }
+    100% { top: calc(100% - 10px); opacity: 0; }
+  }
+}
+
+/* Länkar i innehåll på mörk bakgrund (standardblått har för låg kontrast) */
+.quality-section a,
+.risk-card a {
+  color: var(--primary);
+}
+
+/* Freja OrganisationsID-sidan */
+.freja-shared {
+  margin: 1.5rem 0;
+  text-align: center;
+}
+
+.freja-people {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.freja-people li::before {
+  content: none;
+}
+
+.freja-person {
+  --who: var(--primary);
+  background: #171717;
+  border: 2px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  padding: 1rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  animation: freja-turn 1.8s ease-in-out 3;
+}
+
+.freja-person .apn-icon {
+  stroke: var(--who);
+}
+
+.freja-person--1 { --who: #00d1b2; }
+.freja-person--2 { --who: #f5c542; animation-delay: 0.6s; }
+.freja-person--3 { --who: #8ab4ff; animation-delay: 1.2s; }
+
+.freja-badge {
+  font-size: 0.8rem;
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--who);
+  border-radius: 999px;
+  color: var(--text);
+}
+
+.freja-name {
+  font-size: 0.9rem;
+  color: rgba(241,241,241,0.88);
+}
+
+@keyframes freja-turn {
+  0%, 100% { border-color: rgba(255,255,255,0.08); }
+  15%, 35% { border-color: var(--who); box-shadow: 0 0 14px var(--who); }
+}
+
+.freja-down {
+  width: 2px;
+  height: 32px;
+  margin: 0 auto;
+  background: var(--primary);
+  opacity: 0.8;
+}
+
+.freja-phone {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  background: #171717;
+  border: 2px solid var(--primary);
+  border-radius: 14px;
+  padding: 1rem 2rem;
+}
+
+.freja-statement {
+  text-align: center;
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: var(--primary);
+}
+
+.freja-pair {
+  display: flex;
+  align-items: stretch;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.freja-pair .vt-status-item {
+  flex: 1 1 0;
+  text-align: center;
+}
+
+.freja-plus {
+  align-self: center;
+  font-size: 2rem;
+  color: var(--primary);
+}
+
+.freja-links a,
+.freja-pair a {
+  color: var(--primary);
+}
+
+@media (max-width: 768px) {
+  .freja-people {
+    grid-template-columns: 1fr;
+  }
+
+  .freja-pair {
+    flex-direction: column;
+  }
+}
+
+/* Framtidssidan */
+.framtid-h2 {
+  text-align: center;
+  color: var(--primary);
+  font-size: 1.8rem;
+}
+
+.framtid-center {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.framtid-slogan {
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: var(--primary);
+}
+
+.framtid-solutions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.framtid-sol {
+  background: var(--card);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+}
+
+.framtid-sol h3 {
+  color: var(--primary);
+  font-size: 1.5rem;
+  margin: 0.5rem 0 0;
+}
+
+.framtid-sub {
+  margin: 0 0 0.75rem;
+  font-weight: bold;
+}
+
+.framtid-sketch {
+  margin: 0;
+}
+
+.framtid-sketch svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.framtid-sol details {
+  margin: 0.5rem 0 1rem;
+}
+
+.framtid-sol summary {
+  cursor: pointer;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.framtid-sol summary:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.framtid-slogan-sm {
+  font-weight: bold;
+  color: var(--primary);
+}
+
+.framtid-by {
+  font-size: 0.85rem;
+  color: rgba(241,241,241,0.75);
+  margin-bottom: 0;
+}
+
+.framtid-lanes {
+  display: grid;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.framtid-lane {
+  background: #171717;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  padding: 1rem;
+}
+
+.framtid-lane--sec {
+  border-color: var(--primary);
+}
+
+.framtid-lane ul,
+.framtid-tags,
+.framtid-pillars,
+.framtid-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.framtid-lane ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.framtid-lane li,
+.framtid-tags li {
+  border: 1px solid rgba(0,209,178,0.6);
+  border-radius: 999px;
+  padding: 0.25rem 0.85rem;
+  margin: 0;
+}
+
+.framtid-lane li::before,
+.framtid-tags li::before,
+.framtid-pillars li::before,
+.framtid-steps li::before {
+  content: none;
+}
+
+.framtid-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1.5rem 0;
+}
+
+/* Human in the Loop */
+.framtid-hitl {
+  border: 2px solid var(--primary);
+  box-shadow: 0 0 30px rgba(0,209,178,0.18), 0 12px 30px rgba(0,0,0,0.35);
+}
+
+.framtid-loop {
+  margin: 2rem 0 0.5rem;
+}
+
+.framtid-core {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.framtid-steps {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.framtid-step {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: #171717;
+  border: 2px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 0.5rem 0.75rem;
+  margin: 0;
+  animation: framtid-lit 0.7s ease-in-out 1;
+}
+
+.framtid-step:nth-child(1) { animation-delay: 0s; }
+.framtid-step:nth-child(2) { animation-delay: 0.7s; }
+.framtid-step:nth-child(3) { animation-delay: 1.4s; }
+.framtid-step:nth-child(4) { animation-delay: 2.1s; }
+.framtid-step:nth-child(5) { animation-delay: 2.8s; }
+.framtid-step:nth-child(6) { animation-delay: 3.5s; }
+.framtid-step:nth-child(7) { animation-delay: 4.2s; }
+
+.framtid-num {
+  flex: 0 0 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #000;
+  font-weight: bold;
+  display: grid;
+  place-items: center;
+}
+
+@keyframes framtid-lit {
+  0%, 100% { border-color: rgba(255,255,255,0.08); box-shadow: none; }
+  50% { border-color: var(--primary); box-shadow: 0 0 14px var(--primary); }
+}
+
+.framtid-ai {
+  margin: 1rem auto 0;
+  max-width: 520px;
+  text-align: center;
+  border: 1px dashed rgba(255,255,255,0.35);
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+}
+
+@media (min-width: 900px) {
+  .framtid-loop {
+    position: relative;
+    width: 520px;
+    height: 580px;
+    margin: 2rem auto 0.5rem;
+  }
+
+  .framtid-core {
+    position: absolute;
+    top: 190px;
+    left: 190px;
+    width: 140px;
+    height: 140px;
+    border: 2px solid var(--primary);
+    border-radius: 50%;
+    justify-content: center;
+    background: #171717;
+  }
+
+  .framtid-steps {
+    display: block;
+  }
+
+  .framtid-step {
+    position: absolute;
+    top: 260px;
+    left: 260px;
+    width: 130px;
+    height: 58px;
+    margin: -29px 0 0 -65px;
+    font-size: 0.85rem;
+    line-height: 1.2;
+    --a: calc(var(--i) * 51.43deg);
+    transform: rotate(var(--a)) translateY(-215px) rotate(calc(var(--a) * -1));
+  }
+
+  .framtid-step:nth-child(1) { --i: 0; }
+  .framtid-step:nth-child(2) { --i: 1; }
+  .framtid-step:nth-child(3) { --i: 2; }
+  .framtid-step:nth-child(4) { --i: 3; }
+  .framtid-step:nth-child(5) { --i: 4; }
+  .framtid-step:nth-child(6) { --i: 5; }
+  .framtid-step:nth-child(7) { --i: 6; }
+
+  .framtid-ai {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+  }
+
+}
+
+/* Grundpelare */
+.framtid-roof {
+  text-align: center;
+  font-weight: bold;
+  color: #000;
+  background: var(--primary);
+  padding: 1.2rem 1rem 0.8rem;
+  clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%);
+  margin-top: 1.5rem;
+}
+
+.framtid-pillars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  padding: 1rem 0.5rem 0;
+}
+
+.framtid-pillar {
+  background: #171717;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-top: 4px solid var(--primary);
+  border-radius: 8px 8px 0 0;
+  padding: 1.25rem 1rem;
+  text-align: center;
+  margin: 0;
+  animation: framtid-rise 0.8s ease-out 1 backwards;
+}
+
+.framtid-pillar:nth-child(2) { animation-delay: 0.2s; }
+.framtid-pillar:nth-child(3) { animation-delay: 0.4s; }
+.framtid-pillar:nth-child(4) { animation-delay: 0.6s; }
+
+.framtid-pillar h3 {
+  color: #ffffff;
+  margin: 0.5rem 0;
+}
+
+.framtid-pillar p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.framtid-base {
+  height: 14px;
+  background: var(--primary);
+  border-radius: 4px;
+  margin: 0 0.5rem;
+  opacity: 0.8;
+}
+
+@keyframes framtid-rise {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: none; }
+}
+
+.framtid-links a {
+  color: var(--primary);
+}
